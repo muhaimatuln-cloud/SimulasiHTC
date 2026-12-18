@@ -227,7 +227,7 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = 'TEMPEL_WEB_APP_URL_KAMU_DI_SINI';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxbp1DkCH9zN-E3bbuDLpG51onkS2Pdq5LeONI2n37tuHaHN8pLiWOnllkB16KtbhZU/exec';
 
     let timeLeft = 15 * 60; // 15 menit = 900 detik
     const timerEl = document.getElementById('timer');
@@ -243,6 +243,13 @@
       const m = Math.floor(detik / 60);
       const s = detik % 60;
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      timerEl.textContent = formatWaktu(Math.max(timeLeft, 0));
+      if (timeLeft <= 60 && timeLeft > 0) {
+        timerEl.classList.add('timer-warning');
+      }
     }
 
     function kirimKeSheets(payload) {
@@ -269,12 +276,21 @@
       const nama = (data.get('nama_peserta') || 'Tanpa Nama').trim();
 
       const payload = {
+        timestamp: new Date().toISOString(),
         nama_peserta: nama,
+        sisa_waktu: formatWaktu(Math.max(timeLeft, 0)),
         status: otomatis ? 'Waktu Habis (Auto-Submit)' : 'Selesai Manual'
       };
 
+      rekapJawaban.innerHTML = '';
+
       for (let i = 1; i <= 20; i++) {
-        payload[`q${i}`] = (data.get(`q${i}`) || '').trim();
+        const nilai = (data.get(`q${i}`) || '').trim();
+        payload[`q${i}`] = nilai;
+
+        const li = document.createElement('li');
+        li.textContent = nilai !== '' ? nilai : '(Kosong)';
+        rekapJawaban.appendChild(li);
       }
 
       kirimKeSheets(payload);
@@ -286,6 +302,24 @@
       keteranganWaktu.textContent = otomatis
         ? 'Waktu 15 menit telah berakhir. Berikut jawaban yang sempat terisi:'
         : `Sisa waktu saat dikirim: ${formatWaktu(Math.max(timeLeft, 0))}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      rekapJawaban.innerHTML = '';
-      for (let i =
+    updateTimerDisplay();
+
+    const countdown = setInterval(() => {
+      timeLeft -= 1;
+      updateTimerDisplay();
+
+      if (timeLeft <= 0) {
+        selesaikanUjian(true);
+      }
+    }, 1000);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      selesaikanUjian(false);
+    });
+  </script>
+</body>
+</html>
