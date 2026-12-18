@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitung Cepat! (15 Menit)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 680px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .timer-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+      margin-bottom: 20px;
+    }
+    .timer-title { font-weight: 700; font-size: 1rem; }
+    .timer-sub { font-size: 0.8rem; color: #cbd5e1; }
+    .timer-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+    }
+    .timer-warning { color: #f87171; }
+    .card {
+      background: #ffffff;
+      padding: 18px 20px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      margin-bottom: 14px;
+    }
+    label.question-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    button[type="submit"] {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+    }
+    button[type="submit"]:hover { background: #1d4ed8; }
+    #hasilBox {
+      display: none;
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .rekap-list {
+      margin: 14px 0 0;
+      padding-left: 20px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="timer-bar">
+    <div>
+      <div class="timer-title">Hitung Cepat!</div>
+      <div class="timer-sub">Durasi 15 menit • Otomatis terkirim saat waktu habis</div>
+    </div>
+    <div class="timer-text" id="timer">15:00</div>
+  </div>
+
+  <form id="htcForm">
+    <div class="card">
+      <label class="question-label" for="nama_peserta">Nama Peserta</label>
+      <input type="text" id="nama_peserta" name="nama_peserta" required placeholder="Ketik nama lengkap peserta...">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q1">1. 45 − 18 = …</label>
+      <input type="text" id="q1" name="q1" placeholder="Jawaban nomor 1">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q2">2. 35 − (−15) = …</label>
+      <input type="text" id="q2" name="q2" placeholder="Jawaban nomor 2">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q3">3. (−12) + 40 = …</label>
+      <input type="text" id="q3" name="q3" placeholder="Jawaban nomor 3">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q4">4. 25 + (−38) = …</label>
+      <input type="text" id="q4" name="q4" placeholder="Jawaban nomor 4">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q5">5. (−30) − 24 = …</label>
+      <input type="text" id="q5" name="q5" placeholder="Jawaban nomor 5">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q6">6. (−42) − (−60) = …</label>
+      <input type="text" id="q6" name="q6" placeholder="Jawaban nomor 6">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q7">7. 3/4 − 1/2 = …</label>
+      <input type="text" id="q7" name="q7" placeholder="Jawaban nomor 7">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q8">8. 21/2 − 11/4 = …</label>
+      <input type="text" id="q8" name="q8" placeholder="Jawaban nomor 8">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q9">9. 40 × 0,25 = …</label>
+      <input type="text" id="q9" name="q9" placeholder="Jawaban nomor 9">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q10">10. 14 × (−4) = …</label>
+      <input type="text" id="q10" name="q10" placeholder="Jawaban nomor 10">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q11">11. 15 × (−10) = …</label>
+      <input type="text" id="q11" name="q11" placeholder="Jawaban nomor 11">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q12">12. (−72) ÷ (−8) = …</label>
+      <input type="text" id="q12" name="q12" placeholder="Jawaban nomor 12">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q13">13. (−15) + 48 = …</label>
+      <input type="text" id="q13" name="q13" placeholder="Jawaban nomor 13">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q14">14. 12 − 7 + 15 + 4 = …</label>
+      <input type="text" id="q14" name="q14" placeholder="Jawaban nomor 14">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q15">15. 35 + 8 × 6 − 13 = …</label>
+      <input type="text" id="q15" name="q15" placeholder="Jawaban nomor 15">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q16">16. 40 − 4 × (−5) − 18 = …</label>
+      <input type="text" id="q16" name="q16" placeholder="Jawaban nomor 16">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q17">17. Jika 3p + 4 = 19, maka nilai p adalah …</label>
+      <input type="text" id="q17" name="q17" placeholder="Jawaban nomor 17">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q18">18. Jika 12 − 3r = 0, maka nilai r adalah …</label>
+      <input type="text" id="q18" name="q18" placeholder="Jawaban nomor 18">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q19">19. Jika 4c = 24, maka nilai c adalah …</label>
+      <input type="text" id="q19" name="q19" placeholder="Jawaban nomor 19">
+    </div>
+
+    <div class="card">
+      <label class="question-label" for="q20">20. Jika 2t + 5 = 17, maka nilai t adalah …</label>
+      <input type="text" id="q20" name="q20" placeholder="Jawaban nomor 20">
+    </div>
+
+    <button type="submit">Kirim Jawaban</button>
+  </form>
+
+  <div id="hasilBox">
+    <div class="badge" id="statusLabel">Selesai</div>
+    <h2 id="ringkasanPeserta" style="margin: 0 0 8px;"></h2>
+    <p id="keteranganWaktu" style="margin: 0 0 12px; color: #475569;"></p>
+    <strong>Rekap Jawaban:</strong>
+    <ol class="rekap-list" id="rekapJawaban"></ol>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'TEMPEL_WEB_APP_URL_KAMU_DI_SINI';
+
+    let timeLeft = 15 * 60; // 15 menit = 900 detik
+    const timerEl = document.getElementById('timer');
+    const form = document.getElementById('htcForm');
+    const hasilBox = document.getElementById('hasilBox');
+    const statusLabel = document.getElementById('statusLabel');
+    const ringkasanPeserta = document.getElementById('ringkasanPeserta');
+    const keteranganWaktu = document.getElementById('keteranganWaktu');
+    const rekapJawaban = document.getElementById('rekapJawaban');
+    let sudahSelesai = false;
+
+    function formatWaktu(detik) {
+      const m = Math.floor(detik / 60);
+      const s = detik % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function kirimKeSheets(payload) {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('TEMPEL_WEB_APP_URL')) {
+        return Promise.resolve();
+      }
+
+      return fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch((err) => {
+        console.error('Gagal kirim ke Sheets:', err);
+      });
+    }
+
+    function selesaikanUjian(otomatis = false) {
+      if (sudahSelesai) return;
+      sudahSelesai = true;
+      clearInterval(countdown);
+
+      const data = new FormData(form);
+      const nama = (data.get('nama_peserta') || 'Tanpa Nama').trim();
+
+      const payload = {
+        nama_peserta: nama,
+        status: otomatis ? 'Waktu Habis (Auto-Submit)' : 'Selesai Manual'
+      };
+
+      for (let i = 1; i <= 20; i++) {
+        payload[`q${i}`] = (data.get(`q${i}`) || '').trim();
+      }
+
+      kirimKeSheets(payload);
+
+      form.style.display = 'none';
+      hasilBox.style.display = 'block';
+      statusLabel.textContent = otomatis ? 'Waktu Habis — Otomatis Terkirim' : 'Jawaban Terkirim';
+      ringkasanPeserta.textContent = `Peserta: ${nama}`;
+      keteranganWaktu.textContent = otomatis
+        ? 'Waktu 15 menit telah berakhir. Berikut jawaban yang sempat terisi:'
+        : `Sisa waktu saat dikirim: ${formatWaktu(Math.max(timeLeft, 0))}`;
+
+      rekapJawaban.innerHTML = '';
+      for (let i =
